@@ -1,0 +1,153 @@
+:root {
+    --jaune: #FFD200;
+    --marron-sombre: #2D1B14;
+    --marron-clair: #4A3728;
+    --fond: #FDFBF7;
+    --blanc: #FFFFFF;
+}
+
+/* Reset de base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--fond);
+    color: var(--marron-clair);
+    padding-top: 90px; /* Evite que le contenu passe sous la nav */
+}
+
+/* Navbar - Correction de l'alignement */
+.navbar {
+    background: var(--marron-sombre);
+    height: 75px;
+    display: flex;
+    justify-content: space-between; /* Espace entre logo et menu */
+    align-items: center;
+    padding: 0 5%;
+    position: fixed;
+    top: 0; 
+    width: 100%;
+    z-index: 1000;
+}
+
+.logo {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--jaune);
+    font-size: 1.5rem;
+    font-weight: 700;
+    white-space: nowrap; /* Empêche le logo de se couper */
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.menu li {
+    margin-left: 20px;
+}
+
+.menu a {
+    color: var(--blanc);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    white-space: nowrap; /* Empêche le texte du menu de revenir à la ligne */
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: var(--jaune);
+}
+
+/* Conteneur */
+.conteneur {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Harmonisation des Blocs (Yango inclus) */
+.bloc-technique {
+    background: var(--blanc);
+    padding: 35px;
+    margin-bottom: 30px;
+    border-radius: 12px;
+    border-left: 8px solid var(--jaune); /* Tous les blocs ont la même bordure */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* Titres */
+h2 {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--marron-sombre);
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+}
+
+/* Grille Architecture */
+.grille-lexique {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.item-lexique {
+    background: #FFFCEB;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #F2E8D5;
+}
+
+.item-lexique h3 {
+    color: var(--marron-sombre);
+    margin-bottom: 10px;
+}
+
+/* Section Yango - Harmonisée avec les autres */
+.case-yango .flux p {
+    background: #FDFBF7;
+    padding: 15px;
+    border-radius: 6px;
+    margin-bottom: 12px;
+    border: 1px solid #E9E1D7;
+}
+
+/* Bouton */
+.bouton-tech {
+    background: var(--jaune);
+    color: var(--marron-sombre);
+    border: none;
+    padding: 15px 30px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-family: 'Montserrat', sans-serif;
+    cursor: pointer;
+    margin-bottom: 20px;
+}
+
+.bouton-tech:hover {
+    background: var(--marron-sombre);
+    color: var(--jaune);
+}
+
+/* Console */
+.console-tech {
+    background: #1e1e1e;
+    color: var(--jaune);
+    padding: 25px;
+    border-radius: 8px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    overflow-x: auto;
+}
+
+/* Listes */
+ul, ol { margin-left: 20px; }
+li { margin-bottom: 10px; }

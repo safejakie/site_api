@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Veille Technique : Architecture des API</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">TechVeille_API</div>
+        <ul class="menu">
+            <li><a href="#concept">Concept</a></li>
+            <li><a href="#architecture">Architecture</a></li>
+            <li><a href="#necessite">Usage</a></li>
+            <li><a href="#implementation">Implementation</a></li>
+        </ul>
+    </nav>
+
+    <main class="conteneur">
+        
+        <section id="concept" class="bloc-technique">
+            <h2>1. Role Reel : L'Interface d'Abstraction</h2>
+            <p>Une <strong>API</strong>, ou <strong>Interface de Programmation d'Applications</strong>, est un ensemble de règles et de protocoles qui permet aux applications d'échanger des données, d'effectuer des actions et d'interagir de manière bien documentée. 
+                Lorsqu'une demande est effectuée (pour une mise à jour météorologique, par exemple), l'API traite la demande, exécute les actions nécessaires et renvoie une réponse, généralement dans un format standard tel que ceux définis par <strong>JSON</strong> ou <strong>XML</strong>
+            </p>
+            <br>
+            <p>Un utilisateur Internet typique tire constamment parti des API, souvent sans s'en rendre compte. 
+                Les API connectent les sources de données publiques, telles que les sites de prévision météorologique, aux applications commerciales pour nous avertir des tempêtes à venir. 
+                Les développeurs accèdent régulièrement à l'API Google Maps pour intégrer des cartes et des services de localisation dans leurs sites Web. 
+                Les détaillants utilisent des passerelles de paiement alimentées par des API telles que PayPal et Stripe pour gérer en toute sécurité les transactions financières avec les clients.
+            </p>
+            <br>
+            <p>
+                En termes simples, trois parties sont impliquées dans le processus d'échange, comme suit :
+            </p>
+                <br>
+            <p>
+                <ul>
+                    <li><strong>Client :</strong> L'application ou le service qui initie la demande (ex: une application mobile de météo).</li>
+                    <li><strong>Serveur :</strong> Le système distant qui reçoit la requête, traite les données et renvoie une réponse (ex: un serveur de données météorologiques).</li>
+                    <li><strong>API :</strong> Le pont de communication qui définit les règles d'échange entre le client et le serveur, assurant que les données sont correctement formatées et sécurisées.</li>
+            </p>
+        </section>
+
+        <section id="architecture" class="bloc-technique">
+            <h2>2. Differents Types d'Architectures API</h2>
+            <div class="grille-lexique">
+                <div class="item-lexique">
+                    <h3>REST (Stateless)</h3>
+                    <p>Basé sur le protocole <strong>HTTP/S</strong>. Elle utilise les verbes standards : <code>GET</code> (lecture), <code>POST</code> (ecriture), <code>PUT</code> (mise a jour) et <code>DELETE</code>. Les echanges se font via des ressources identifiees par des URL.</p>
+                </div>
+                <div class="item-lexique">
+                    <h3>SOAP (Protocole)</h3>
+                    <p>Plus rigide et basé sur le <strong>XML</strong>. Il possede son propre systeme de securite integre (WS-Security) et 
+                        est utilise pour les transactions critiques necessitant une forte integrite des donnees.
+                    </p>
+                </div>
+                <div class="item-lexique">
+                    <h3>GraphQL (Query Language)</h3>
+                    <p>Permet au client de definir la structure de la reponse. Cela evite le <strong>Over-fetching</strong> 
+                        (recevoir trop de donnees) et le <strong>Under-fetching</strong> (ne pas en recevoir assez).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section id="necessite" class="bloc-technique">
+            <h2>3. Quand l'API est-elle indispensable ?</h2>
+            <p>L'API devient indispensable dès que votre projet doit interagir avec le monde extérieur ou gérer une complexité que vous ne pouvez pas coder vous-même :</p>
+            <br>
+            <ul>
+                <li><strong>Architecture Decouplee (Headless) :</strong> Quand on veut separer le Frontend (React, Vue) du Backend (Node, Python).</li>
+                <li><strong> Quand vous avez besoin de données "vivantes": </strong>Si une application a besoin d'informations qui changent chaque seconde 
+                    (météo, cours de la bourse, trafic routier, résultats sportifs), qu'on ne peut pas stocker manuellement.
+                </li>
+                <li><strong>Pour faire communiquer le Front-end et le Back-end</strong> Dans l'informatique moderne (architecture découplée), 
+                    le site web que l'utilisateur voit et la base de données où sont stockées les infos sont totalement séparés.
+                    <br>
+                    L'API est le pont : Sans elle, une interface ne peut pas demander au serveur de vérifier un mot de passe ou d'enregistrer une commande. On appelle cela une <strong>API interne</strong>.
+                </li>
+                <li><strong>Integration de Web Services tiers :</strong> Indispensable pour injecter des fonctions complexes (Passerelles de paiement, OAuth pour la connexion Google/Facebook).</li>
+            </ul>
+        </section>
+
+        <section id="yango" class="bloc-technique case-yango">
+            <h2>4. Analyse derriere Yango : Le flux de donnees</h2>
+            <p>L'application Yango fonctionne comme un <strong>Client</strong> qui interroge une multitude de <strong>Serveurs</strong> distants via des API.</p>
+            <br>
+            <div class="flux">
+                <p><strong>Geofencing API :</strong> Calcule si la position GPS du client entre dans le perimetre d'activite d'un chauffeur (Calcul de proximite spatiale).</p>
+                <p><strong>Routing API :</strong> Utilise des algorithmes de graphes pour determiner le chemin le plus court et renvoyer une <strong>Payload</strong> (charge utile) contenant le temps estimé (ETA).</p>
+                <p><strong>Payment Gateway API :</strong> Envoie une requete de debit vers les serveurs des operateurs (Orange/MTN) et attend un <strong>Callback</strong> (confirmation) pour valider la course.</p>
+            </div>
+        </section>
+
+        <section id="implementation" class="bloc-technique">
+            <h2>5. Comment integrer une API dans un projet web ?</h2>
+            <p>L'intégration d'une API dans un projet suit suit une logique :</p>
+            <br>
+            <ol class="liste-technique">
+                <li><strong>Trouver l'URL (Endpoint : point de terminaison) :</strong> C'est l'adresse à laquelle tu vas envoyer ta demande (ex : <code>https://api.meteo.com/v1/forecast</code> ).</li>
+                <li><strong>La Requête (L'appel au serveur) :</strong> Utilise un outil comme <strong>fetch</strong> ou <strong>axios</strong> pour envoyer une requête HTTP (GET, POST, PUT, DELETE) à l'API.</li>
+                <li><strong>La Réception et la Conversion :</strong> L'API renvoie une réponse au format <strong>JSON</strong>, qu'on dois parcourir et convertir en données utilisables dans le code.</li>
+                <li><strong>L'Extraction (Le tri des données) :</strong> On trie dans l'objet JSON reçu pour ne récupérer que les données précise qui nous intéresse (par exemple, juste la température dans une API météo, ou juste l'URL d'une image).</li>
+                <li><strong>L'Affichage (La mise en page) :</strong> On utilise les données extraites pour les afficher sur la page web, que ce soit dans une carte, un tableau ou un simple texte.</li>
+            </ol>
+        </section>
+
+    </main>
+</body>
+</html>
